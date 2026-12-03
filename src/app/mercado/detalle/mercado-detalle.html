@@ -1,0 +1,25 @@
+<a routerLink="/mercado">← Volver al mercado</a>
+
+@if (cargando()) {
+  <p class="mensaje" role="status">Cargando…</p>
+} @else if (error(); as e) {
+  <div class="tarjeta" role="alert">
+    <h1>Producto {{ id() }}</h1>
+    <p class="alerta">{{ e }}</p>
+  </div>
+} @else if (producto(); as p) {
+  <article class="tarjeta">
+    <h1>{{ p.title }}</h1>
+    <p><strong>Id:</strong> {{ p.id }}</p>
+    <p><strong>Precio:</strong> {{ p.price }}</p>
+    <p>
+      <strong>Stock:</strong> {{ p.stock }}
+      @if (esReponer(p)) {
+        <span class="estado" data-estado="Pendiente">Reponer</span>
+      }
+    </p>
+    @if (p.category) {
+      <p><strong>Categoría:</strong> {{ p.category }}</p>
+    }
+  </article>
+}
