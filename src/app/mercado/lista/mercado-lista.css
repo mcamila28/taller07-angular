@@ -1,0 +1,15 @@
+.tarjeta { margin-bottom: 1rem; }
+.filtros, .alta { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
+label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: #52606d; }
+input, select { padding: .4rem .5rem; border: 1px solid #cbd2d9; border-radius: 6px; font-size: .95rem; }
+.acciones, .botones { display: flex; gap: .4rem; flex-wrap: wrap; }
+.boton { padding: .35rem .75rem; font-size: .85rem; }
+.secundario { background: #e4e7eb; color: #1f2933; }
+.peligro { background: #b91c1c; }
+.resumen { display: flex; gap: 1rem; font-weight: 600; }
+.reponer { color: #b45309; }
+.etiqueta { margin-left: .4rem; background: #fef3c7; color: #92400e; border-radius: 999px;
+  padding: .05rem .5rem; font-size: .75rem; }
+tr.bajo td { background: #fffbeb; }
+.stock { width: 5rem; }
+.ok { color: #15803d; font-weight: 600; }

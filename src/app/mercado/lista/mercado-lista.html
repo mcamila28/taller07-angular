@@ -1,0 +1,100 @@
+<h1>Mercado · groceries</h1>
+
+<!-- Búsqueda y orden (C3, C4, C5) -->
+<form class="tarjeta filtros" [formGroup]="formFiltro" (ngSubmit)="aplicarFiltro()">
+  <label>Buscar
+    <input type="search" formControlName="q" placeholder="p. ej. pepper" />
+  </label>
+  <label>Ordenar por
+    <select formControlName="sortBy">
+      <option value="">Sin orden</option>
+      <option value="title">Nombre</option>
+      <option value="price">Precio</option>
+      <option value="stock">Stock</option>
+    </select>
+  </label>
+  <label>Sentido
+    <select formControlName="order">
+      <option value="asc">Ascendente</option>
+      <option value="desc">Descendente</option>
+    </select>
+  </label>
+  <label>Límite (0 = todos)
+    <input type="number" min="0" formControlName="limit" />
+  </label>
+  <div class="acciones">
+    <button class="boton" type="submit">Aplicar</button>
+    <button class="boton secundario" type="button" (click)="limpiarFiltro()">Limpiar</button>
+  </div>
+</form>
+
+<!-- Alta (C8) -->
+<form class="tarjeta alta" [formGroup]="formAlta" (ngSubmit)="crear()">
+  <strong>Nuevo producto</strong>
+  <label>Nombre <input formControlName="title" placeholder="Guayaba" /></label>
+  <label>Precio <input type="number" step="0.01" min="0" formControlName="price" /></label>
+  <label>Stock <input type="number" min="0" formControlName="stock" /></label>
+  <button class="boton" type="submit" [disabled]="formAlta.invalid || ocupado()">Agregar</button>
+</form>
+
+<!-- Estado de las escrituras -->
+@if (ocupado()) {
+  <p class="mensaje" role="status">Enviando petición…</p>
+}
+@if (aviso(); as a) {
+  <p class="ok" role="status">{{ a }}</p>
+}
+@if (errorEscritura(); as e) {
+  <p class="alerta" role="alert">{{ e }}</p>
+}
+
+<!-- Estados del listado: cargando, error, vacío y con datos (C1, C4) -->
+@if (listado.isLoading()) {
+  <p class="mensaje" role="status">Cargando…</p>
+} @else if (errorListado(); as e) {
+  <div class="tarjeta" role="alert">
+    <p class="alerta">{{ e }}</p>
+    <button class="boton" type="button" (click)="listado.reload()">Reintentar</button>
+  </div>
+} @else if (vacio()) {
+  <p class="mensaje">No hay productos que coincidan con «{{ filtro().q }}».</p>
+} @else {
+  <p class="resumen">
+    <span>{{ productos().length }} productos</span>
+    <span class="reponer">Reponer: {{ reponer().length }}</span>
+  </p>
+  <table>
+    <thead>
+      <tr><th>Id</th><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      @for (p of productos(); track p.id) {
+        <tr [class.bajo]="esReponer(p)">
+          <td>{{ p.id }}</td>
+          <td>
+            <a [routerLink]="['/mercado', p.id]">{{ p.title }}</a>
+            @if (esReponer(p)) { <span class="etiqueta">Reponer</span> }
+          </td>
+          <td>{{ p.price }}</td>
+          <td>
+            @if (editando() === p.id) {
+              <input class="stock" type="number" min="0" [value]="stockNuevo()"
+                     (input)="stockNuevo.set($any($event.target).valueAsNumber)" />
+            } @else {
+              {{ p.stock }}
+            }
+          </td>
+          <td class="botones">
+            @if (editando() === p.id) {
+              <button class="boton" type="button" [disabled]="ocupado()" (click)="guardarStock(p)">Guardar</button>
+              <button class="boton secundario" type="button" (click)="editando.set(null)">Cancelar</button>
+            } @else {
+              <button class="boton" type="button" [disabled]="ocupado()" (click)="editarStock(p)">Stock</button>
+              <button class="boton peligro" type="button" [disabled]="ocupado()" (click)="eliminar(p)">Eliminar</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

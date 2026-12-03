@@ -21,5 +21,10 @@ export const routes: Routes = [
   },
   { path: 'parcial2', component: Parcial2, title: 'Parcial 2' },
   { path: 'parcial2/detalle/:codigo', component: DetalleParcial, title: 'Detalle parcial' },
+  // T09: sección /mercado cargada de forma diferida con loadChildren
+  {
+    path: 'mercado',
+    loadChildren: () => import('./mercado/mercado.routes').then((m) => m.MERCADO_ROUTES),
+  },
   { path: '**', component: NoEncontrada, title: 'Página no encontrada' },
 ];
