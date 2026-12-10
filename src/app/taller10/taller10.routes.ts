@@ -1,5 +1,6 @@
 // T10 · Rutas hijas de /taller10 (cargadas con loadChildren desde app.routes.ts)
 import { Routes } from '@angular/router';
+import { sesionGuard } from './sesion.guard';
 
 export const TALLER10_ROUTES: Routes = [
   {
@@ -15,6 +16,7 @@ export const TALLER10_ROUTES: Routes = [
       // 6. Ruta protegida por el guard
       {
         path: 'inventario',
+        canActivate: [sesionGuard],
         loadComponent: () => import('./inventario/inventario').then((m) => m.Inventario),
         title: 'Inventario · Taller 10',
       },
