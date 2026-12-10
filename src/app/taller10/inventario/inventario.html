@@ -1,0 +1,39 @@
+<h1>Inventario · groceries</h1>
+
+@if (inventario.isLoading()) {
+  <p class="mensaje" role="status">Cargando inventario…</p>
+} @else if (error(); as e) {
+  <div class="tarjeta" role="alert">
+    <p class="alerta">{{ e }}</p>
+    <button class="boton" type="button" (click)="inventario.reload()">Reintentar</button>
+  </div>
+} @else {
+  <p class="resumen">
+    <span>Total: {{ total() }} productos</span>
+    <span class="reponer">Reponer: {{ reponer().length }}</span>
+    <button class="boton" type="button" (click)="inventario.reload()">Recargar</button>
+  </p>
+  @if (reponer().length) {
+    <p class="mensaje">Por reponer (stock &lt; 10): {{ listaReponer() }}</p>
+  }
+  <table>
+    <thead>
+      <tr><th>Id</th><th>Producto</th><th>Precio</th><th>Stock</th></tr>
+    </thead>
+    <tbody>
+      @for (p of productos(); track p.id) {
+        <tr [class.bajo]="esReponer(p)">
+          <td>{{ p.id }}</td>
+          <td>
+            {{ p.title }}
+            @if (esReponer(p)) { <span class="etiqueta">Reponer</span> }
+          </td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.stock }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4" class="mensaje">No hay productos.</td></tr>
+      }
+    </tbody>
+  </table>
+}
