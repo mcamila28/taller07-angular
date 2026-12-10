@@ -1,4 +1,4 @@
-# Talleres 07 y 08 · Domicilios de medicamentos: búsqueda reactiva, rutas y navegación
+# Talleres 07 a 10 · Domicilios de medicamentos: búsqueda reactiva, rutas y navegación
 
 COM30 · Programación con Frameworks para Web · 2026-III · Maria Rodriguez
 
@@ -46,6 +46,19 @@ Ruta `/mercado` con `loadChildren` (`src/app/mercado/mercado.routes.ts`): listad
 - La API no guarda las escrituras: el estado local (`listado.value`) se actualiza con la respuesta del servidor.
 - Contador «Reponer» con `computed` (stock < 10).
 - Casos C1–C10 probados: 27 productos, Reponer 3, POST 201 con id 195, PATCH 200, DELETE 200.
+
+## Inventario con acceso restringido (Taller 10) · token, interceptor y guard
+Ruta `/taller10` con `loadChildren` (`src/app/taller10/taller10.routes.ts`): `/taller10/ingreso` y `/taller10/inventario`, bajo una sección con el nombre del usuario y el botón «Salir».
+
+| Pieza | Archivo | Qué hace |
+|---|---|---|
+| Sesión | `sesion.service.ts` | `signal` privada; `usuario`, `token` y `estaAutenticado` con `computed`; `iniciar()` → `POST /auth/login` y guarda en `localStorage`; `cerrar()` borra ambos |
+| Interceptor | `token.interceptor.ts` | `HttpInterceptorFn` registrado con `withInterceptors`: `Authorization: Bearer …` solo en URLs `/auth/` distintas de `/auth/login`; ante un 401 cierra la sesión y lleva al ingreso con el mensaje del servidor |
+| Guard | `sesion.guard.ts` | `CanActivateFn`: sin sesión devuelve un `UrlTree` a `/taller10/ingreso?volver=…` |
+| Ingreso | `ingreso/` | Reactive Forms: usuario obligatorio, clave de 6 o más caracteres, `expiresInMins` |
+| Inventario | `inventario.service.ts`, `inventario/` | `httpResource` a `GET /auth/products/category/groceries`; total y «Reponer» (stock < 10) con `computed` |
+
+Usuarios de prueba: `emilys / emilyspass`, `michaelw / michaelwpass`. Resultado esperado: 27 productos, Reponer 3 (Apple 8, Eggs 9, Green Chili Pepper 3).
 
 ## Ejecutar
 ```bash
