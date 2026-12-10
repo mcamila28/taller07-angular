@@ -26,5 +26,10 @@ export const routes: Routes = [
     path: 'mercado',
     loadChildren: () => import('./mercado/mercado.routes').then((m) => m.MERCADO_ROUTES),
   },
+  // T10: inventario con acceso restringido (ingreso + guard), cargado con loadChildren
+  {
+    path: 'taller10',
+    loadChildren: () => import('./taller10/taller10.routes').then((m) => m.TALLER10_ROUTES),
+  },
   { path: '**', component: NoEncontrada, title: 'Página no encontrada' },
 ];

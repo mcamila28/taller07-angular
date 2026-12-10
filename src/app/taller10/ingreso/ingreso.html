@@ -1,0 +1,41 @@
+<h1>Ingreso</h1>
+
+@if (aviso(); as a) {
+  <p class="alerta" role="alert">{{ a }}</p>
+}
+
+<form class="tarjeta" [formGroup]="form" (ngSubmit)="ingresar()">
+  <label>Usuario
+    <input formControlName="usuario" autocomplete="username" placeholder="emilys" />
+  </label>
+  @if (form.controls.usuario.touched && form.controls.usuario.hasError('required')) {
+    <span class="error">El usuario es obligatorio.</span>
+  }
+
+  <label>Clave
+    <input type="password" formControlName="clave" autocomplete="current-password" />
+  </label>
+  @if (form.controls.clave.touched && form.controls.clave.hasError('required')) {
+    <span class="error">La clave es obligatoria.</span>
+  }
+  @if (form.controls.clave.hasError('minlength')) {
+    <span class="error">
+      La clave debe tener 6 o más caracteres
+      ({{ form.controls.clave.value.length }} de 6).
+    </span>
+  }
+
+  <label>Duración de la sesión (expiresInMins)
+    <input type="number" min="1" formControlName="minutos" />
+  </label>
+
+  <button class="boton" type="submit" [disabled]="form.invalid || enviando()">
+    {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+  </button>
+
+  @if (error(); as e) {
+    <p class="alerta" role="alert">{{ e }}</p>
+  }
+</form>
+
+<p class="mensaje">Usuarios de prueba: emilys / emilyspass · michaelw / michaelwpass</p>
